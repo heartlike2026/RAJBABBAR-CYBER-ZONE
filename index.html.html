@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>राजबब्बर साइबर ज़ोन - RAJBABBAR CYBER ZONE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary-color: #1b5e20; --secondary-color: #f57f17; --bg-color: #f4f6f8; --card-bg: #ffffff; --text-color: #212529; --border-radius: 12px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Mukta', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; }
+        header { background: linear-gradient(135deg, var(--primary-color), #2e7d32); color: white; padding: 20px 15px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 5px; }
+        header p { font-size: 1.2rem; color: #ffe082; font-weight: 600; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px 15px; }
+        .controls-bar { display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .search-box { flex: 1; min-width: 280px; position: relative; }
+        .search-box input { width: 100%; padding: 14px 20px 14px 45px; font-size: 1.1rem; border: 2px solid #ccc; border-radius: var(--border-radius); outline: none; background: #fff; }
+        .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #777; }
+        .btn { background-color: var(--secondary-color); color: #fff; border: none; padding: 12px 24px; font-size: 1.1rem; font-weight: 700; border-radius: var(--border-radius); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+        .btn-primary { background-color: var(--primary-color); }
+        .category-filter { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 25px; }
+        .cat-chip { background: #fff; border: 2px solid #ddd; padding: 8px 18px; border-radius: 30px; font-size: 1rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        .cat-chip.active, .cat-chip:hover { background: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+        .links-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+        @media (max-width: 620px) { .links-grid { grid-template-columns: 1fr; gap: 12px; } }
+        .link-card { background: var(--card-bg); border: 1px solid #dce5ef; border-radius: var(--border-radius); padding: 16px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--primary-color); min-width: 0; }
+        .card-header-content { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; min-width: 0; }
+        .card-icon { font-size: 2.2rem; color: var(--primary-color); background: #e8f5e9; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .card-title-wrap { min-width: 0; overflow-wrap: anywhere; }
+        .card-title-wrap h3 { font-size: 1.15rem; font-weight: 700; color: #2c3e50; line-height: 1.35; }
+        .card-category { font-size: 0.85rem; background: #fff3e0; color: #e65100; padding: 2px 10px; border-radius: 20px; font-weight: 600; display: inline-block; margin-top: 4px; }
+        .card-actions a.btn { width: 100%; justify-content: center; padding: 10px; font-size: 1rem; border-radius: 8px; }
+        .btn:hover, .cat-chip:hover { transform: none; filter: brightness(.97); }
+        .admin-btn-container { display: none; }
+        body.admin-entry .admin-btn-container { display: flex; gap: 10px; flex-wrap: wrap; }
+        .admin-controls { display: none; margin-top: 10px; border-top: 1px dashed #ddd; padding-top: 10px; justify-content: flex-end; gap: 8px; }
+        .admin-mode .admin-controls { display: flex; }
+        .icon-btn { background: #eee; border: none; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .icon-btn.edit { color: #d84315; background: #fbe9e7; }
+        .icon-btn.delete { color: #c62828; background: #ffebee; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; padding: 15px; }
+        .modal-content { background: #fff; width: 100%; max-width: 500px; border-radius: var(--border-radius); padding: 30px; position: relative; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-header h2 { color: var(--primary-color); }
+        .close-modal { font-size: 1.5rem; cursor: pointer; color: #777; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 5px; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; font-size: 1.1rem; border: 2px solid #ccc; border-radius: 8px; outline: none; }
+        #loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.9); z-index: 2000; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 15px; font-size: 1.3rem; font-weight: 600; color: var(--primary-color); }
+        .spinner { width: 50px; height: 50px; border: 5px solid #ddd; border-top: 5px solid var(--primary-color); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        footer { text-align: center; padding: 25px; background: #263238; color: #cfd8dc; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <div>क्लाउड डेटा सिंक हो रहा है... (Rajbabbar Cyber Zone)</div>
+    </div>
+    <header>
+        <h1><i class="fa-solid fa-laptop-code"></i> राजबब्बर साइबर ज़ोन</h1>
+        <p>ग्रामीण डिजिटल सेवा एवं ऑनलाइन फॉर्म पोर्टल</p>
+    </header>
+    <div class="container">
+        <div class="controls-bar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="सेवा या लिंक खोजें (जैसे: आधार, पैन, राशन)...">
+            </div>
+            <div class="admin-btn-container" id="admin-entry-controls">
+                <button class="btn" id="admin-toggle-btn" onclick="handleAdminAction()">
+                    <i class="fa-solid fa-lock"></i> <span id="admin-btn-text">Admin Login</span>
+                </button>
+                <button class="btn btn-primary" id="add-link-btn" style="display: none;" onclick="openAddModal()">
+                    <i class="fa-solid fa-plus"></i> नया लिंक जोड़ें
+                </button>
+            </div>
+        </div>
+        <div class="category-filter" id="category-filter-container">
+            <div class="cat-chip active" data-cat="all">सभी सेवाएं</div>
+            <div class="cat-chip" data-cat="आधार सेवा">आधार सेवा</div>
+            <div class="cat-chip" data-cat="पैन कार्ड">पैन कार्ड</div>
+            <div class="cat-chip" data-cat="राशन कार्ड">राशन कार्ड</div>
+            <div class="cat-chip" data-cat="आय प्रमाण पत्र">आय प्रमाण पत्र</div>
+            <div class="cat-chip" data-cat="जाति प्रमाण पत्र">जाति प्रमाण पत्र</div>
+            <div class="cat-chip" data-cat="निवास प्रमाण पत्र">निवास प्रमाण पत्र</div>
+            <div class="cat-chip" data-cat="बिहार सरकारी योजना">बिहार सरकारी योजना</div>
+            <div class="cat-chip" data-cat="छात्रवृत्ति">छात्रवृत्ति</div>
+            <div class="cat-chip" data-cat="किसान योजना">किसान योजना</div>
+            <div class="cat-chip" data-cat="पेंशन योजना">पेंशन योजना</div>
+            <div class="cat-chip" data-cat="सरकारी नौकरी">सरकारी नौकरी</div>
+            <div class="cat-chip" data-cat="एडमिट कार्ड">एडमिट कार्ड</div>
+            <div class="cat-chip" data-cat="रिजल्ट">रिजल्ट</div>
+            <div class="cat-chip" data-cat="अन्य ऑनलाइन सेवाएं">अन्य ऑनलाइन सेवाएं</div>
+        </div>
+        <div class="links-grid" id="links-container"></div>
+    </div>
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-lock"></i> Admin Login</h2>
+                <span class="close-modal" onclick="closeModals()">&times;</span>
+            </div>
+            <div class="form-group">
+                <label>Admin Email</label>
+                <input type="email" id="admin-email" value="heartlike2026@gmail.com" autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="admin-password" placeholder="पासवर्ड दर्ज करें" autocomplete="current-password">
+            </div>
+            <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="executeAdminLogin()">लॉगिन करें</button>
+            <button type="button" class="btn" style="width:100%; justify-content:center; margin-top:10px; background:#455a64;" onclick="sendPasswordReset()">पासवर्ड भूल गए? Reset Email भेजें</button>
+        </div>
+    </div>
+    <div class="modal" id="link-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="link-modal-title">नया लिंक जोड़ें</h2>
+                <span class="close-modal" onclick="closeModals()">&times;</span>
+            </div>
+            <input type="hidden" id="edit-link-id">
+            <div class="form-group">
+                <label>लिंक का नाम</label>
+                <input type="text" id="link-name" placeholder="जैसे: आधार कार्ड डाउनलोड">
+            </div>
+            <div class="form-group">
+                <label>वेबसाइट URL</label>
+                <input type="url" id="link-url" placeholder="https://example.com">
+            </div>
+            <div class="form-group">
+                <label>कैटेगरी</label>
+                <select id="link-category">
+                    <option value="आधार सेवा">आधार सेवा</option>
+                    <option value="पैन कार्ड">पैन कार्ड</option>
+                    <option value="राशन कार्ड">राशन कार्ड</option>
+                    <option value="आय प्रमाण पत्र">आय प्रमाण पत्र</option>
+                    <option value="जाति प्रमाण पत्र">जाति प्रमाण पत्र</option>
+                    <option value="निवास प्रमाण पत्र">निवास प्रमाण पत्र</option>
+                    <option value="बिहार सरकारी योजना">बिहार सरकारी योजना</option>
+                    <option value="छात्रवृत्ति">छात्रवृत्ति</option>
+                    <option value="किसान योजना">किसान योजना</option>
+                    <option value="पेंशन योजना">पेंशन योजना</option>
+                    <option value="सरकारी नौकरी">सरकारी नौकरी</option>
+                    <option value="एडमिट कार्ड">एडमिट कार्ड</option>
+                    <option value="रिजल्ट">रिजल्ट</option>
+                    <option value="अन्य ऑनलाइन सेवाएं">अन्य ऑनलाइन सेवाएं</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>आइकन (FontAwesome Class)</label>
+                <input type="text" id="link-icon" value="fa-globe">
+            </div>
+            <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="saveLinkData()">सेव करें</button>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 RAJBABBAR CYBER ZONE. सर्वाधिकार सुरक्षित | Powered by Firebase Cloud Firestore</p>
+    </footer>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBWqfkwFulkkl1BnQQrTTJPqiYB1rzjQsA",
+            authDomain: "rajbabbar-cyber-zone-4e3eb.firebaseapp.com",
+            projectId: "rajbabbar-cyber-zone-4e3eb",
+            storageBucket: "rajbabbar-cyber-zone-4e3eb.firebasestorage.app",
+            messagingSenderId: "186613867009",
+            appId: "1:186613867009:web:8facc6b36cbf1e601e1600",
+            measurementId: "G-2MN2QLYN1M"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        let allLinks = [], currentCategory = 'all', isAdminLoggedIn = false;
+        // Admin入口 केवल गुप्त URL hash #cyber-admin पर दिखेगा; सामान्य visitors को नहीं।
+        function updateAdminEntryVisibility() {
+            document.body.classList.toggle('admin-entry', window.location.hash === '#cyber-admin');
+        }
+        updateAdminEntryVisibility();
+        window.addEventListener('hashchange', updateAdminEntryVisibility);
+        const defaultLinks = [
+            { name: "आधार कार्ड डाउनलोड", url: "https://uidai.gov.in", category: "आधार सेवा", icon: "fa-id-card" },
+            { name: "नया पैन कार्ड आवेदन", url: "https://www.onlineservices.nsdl.com", category: "पैन कार्ड", icon: "fa-address-card" },
+            { name: "राशन कार्ड सूची बिहार", url: "http://epds.bihar.gov.in", category: "राशन कार्ड", icon: "fa-basket-shopping" },
+            { name: "आय प्रमाण पत्र ऑनलाइन", url: "https://serviceonline.bihar.gov.in", category: "आय प्रमाण पत्र", icon: "fa-file-invoice-dollar" },
+            { name: "जाति प्रमाण पत्र आवेदन", url: "https://serviceonline.bihar.gov.in", category: "जाति प्रमाण पत्र", icon: "fa-users-rectangle" },
+            { name: "निवास प्रमाण पत्र", url: "https://serviceonline.bihar.gov.in", category: "निवास प्रमाण पत्र", icon: "fa-house" },
+            { name: "बिहार सरकारी योजनाएं", url: "https://state.bihar.gov.in", category: "बिहार सरकारी योजना", icon: "fa-hand-holding-dollar" },
+            { name: "मुख्यमंत्री छात्रवृत्ति योजना", url: "https://pmsonline.bihar.gov.in", category: "छात्रवृत्ति", icon: "fa-graduation-cap" },
+            { name: "प्रधानमंत्री किसान सम्मान निधि", url: "https://pmkisan.gov.in", category: "किसान योजना", icon: "fa-tractor" },
+            { name: "वृद्धा पेंशन / विधवा पेंशन", url: "https://sspmis.bihar.gov.in", category: "पेंशन योजना", icon: "fa-hands-holding-child" },
+            { name: "नवीनतम सरकारी नौकरियां", url: "https://sarkariresult.com", category: "सरकारी नौकरी", icon: "fa-briefcase" },
+            { name: "एडमिट कार्ड पोर्टल", url: "https://sarkariresult.com", category: "एडमिट कार्ड", icon: "fa-file-lines" },
+            { name: "परीक्षा परिणाम (Result)", url: "https://sarkariresult.com", category: "रिजल्ट", icon: "fa-square-poll-vertical" }
+        ];
+        function initRealtimeSync() {
+            db.collection("cyber_links").orderBy("__name__").onSnapshot((snapshot) => {
+                allLinks = [];
+                snapshot.forEach((doc) => { allLinks.push({ id: doc.id, ...doc.data() }); });
+                // Stable ordering: saved sortOrder first; older records use a fixed default-list order,
+                // then title as a deterministic fallback. Firestore document IDs are never used for display order.
+                const defaultPosition = new Map(defaultLinks.map((item, index) => [item.name, index + 1]));
+                allLinks.sort((a, b) => {
+                    const ao = Number.isFinite(Number(a.sortOrder)) && a.sortOrder !== undefined ? Number(a.sortOrder) : (defaultPosition.get(a.name) || 100000);
+                    const bo = Number.isFinite(Number(b.sortOrder)) && b.sortOrder !== undefined ? Number(b.sortOrder) : (defaultPosition.get(b.name) || 100000);
+                    return ao - bo || String(a.name || '').localeCompare(String(b.name || ''), 'hi');
+                });
+                if (allLinks.length === 0) { seedDefaultLinks(); } else { renderLinks(); document.getElementById('loading-overlay').style.display = 'none'; }
+            }, () => { document.getElementById('loading-overlay').style.display = 'none'; });
+        }
+        async function seedDefaultLinks() {
+            const batch = db.batch();
+            defaultLinks.forEach((link, index) => { batch.set(db.collection("cyber_links").doc(), { ...link, sortOrder: index + 1 }); });
+            await batch.commit();
+        }
+        // Category buttons are fixed in HTML; Firestore link updates never replace their labels.
+        function renderLinks() {
+            const container = document.getElementById('links-container');
+            const searchQuery = document.getElementById('search-input').value.toLowerCase();
+            container.innerHTML = '';
+            const filtered = allLinks.filter(link => {
+                return (currentCategory === 'all' || link.category === currentCategory) && (String(link.name || '').toLowerCase().includes(searchQuery) || String(link.category || '').toLowerCase().includes(searchQuery));
+            });
+            if (filtered.length === 0) { container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; font-size: 1.2rem; color: #777;">कोई सेवा या लिंक नहीं मिला।</div>`; return; }
+            filtered.forEach(link => {
+                const card = document.createElement('div');
+                card.className = `link-card ${isAdminLoggedIn ? 'admin-mode' : ''}`;
+                card.innerHTML = `
+                    <div>
+                        <div class="card-header-content">
+                            <div class="card-icon"><i class="fa-solid ${link.icon || 'fa-globe'}"></i></div>
+                            <div class="card-title-wrap">
+                                <h3>${link.name}</h3>
+                                <span class="card-category">${link.category}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="card-actions">
+                            <a href="${link.url}" target="_blank" class="btn btn-primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> खोलें (Open)</a>
+                        </div>
+                        <div class="admin-controls">
+                            <button class="icon-btn edit" onclick="openEditModal('${link.id}', '${link.name.replace(/'/g, "\\'")}', '${link.url}', '${link.category}', '${link.icon}')"><i class="fa-solid fa-pen"></i></button>
+                            <button class="icon-btn delete" onclick="deleteLink('${link.id}')"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>`;
+                container.appendChild(card);
+            });
+        }
+        document.getElementById('search-input').addEventListener('input', renderLinks);
+        document.querySelectorAll('.cat-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                currentCategory = this.getAttribute('data-cat');
+                renderLinks();
+            });
+        });
+        function handleAdminAction() {
+            if (isAdminLoggedIn) {
+                auth.signOut().then(() => { isAdminLoggedIn = false; document.getElementById('admin-btn-text').textContent = "Admin Login"; document.querySelector('#admin-toggle-btn i').className = "fa-solid fa-lock"; document.getElementById('add-link-btn').style.display = 'none'; renderLinks(); alert("Logout सफल।"); });
+            } else { document.getElementById('login-modal').style.display = 'flex'; }
+        }
+        function showAuthError(error) {
+            const code = error && error.code ? error.code : "";
+            const messages = {
+                "auth/invalid-email": "ईमेल पता सही नहीं है।",
+                "auth/user-not-found": "इस ईमेल से Admin अकाउंट नहीं मिला।",
+                "auth/wrong-password": "पासवर्ड गलत है। Reset Email भेजें।",
+                "auth/invalid-credential": "ईमेल या पासवर्ड गलत है।",
+                "auth/too-many-requests": "बहुत बार कोशिश हुई है। कुछ देर बाद दोबारा प्रयास करें।",
+                "auth/network-request-failed": "इंटरनेट कनेक्शन जाँचें।",
+                "auth/unauthorized-continue-uri": "Firebase Authentication में वेबसाइट का domain Authorized नहीं है।"
+            };
+            alert(messages[code] || ("लॉगिन/रीसेट में समस्या: " + (error.message || code || "Unknown error")));
+        }
+
+        function sendPasswordReset() {
+            const email = document.getElementById('admin-email').value.trim();
+            if (!email) return alert("पहले Admin Email भरें।");
+            auth.sendPasswordResetEmail(email)
+                .then(() => alert("Password Reset Email भेज दिया गया है। Gmail के Inbox, Spam और All Mail में देखें।"))
+                .catch(showAuthError);
+        }
+
+        function executeAdminLogin() {
+            const email = document.getElementById('admin-email').value.trim();
+            const pass = document.getElementById('admin-password').value;
+            if (!email || !pass) return alert("Admin Email और Password भरें।");
+            document.getElementById('loading-overlay').style.display = 'flex';
+            auth.signInWithEmailAndPassword(email, pass).then((credential) => {
+                if (credential.user.uid !== "7qPQDWWntFSG40XrBIyHCc6vVzt1") {
+                    return auth.signOut().then(() => { throw new Error("यह अकाउंट अधिकृत Admin नहीं है।"); });
+                }
+                isAdminLoggedIn = true;
+                document.getElementById('admin-btn-text').textContent = "Admin Logout";
+                document.querySelector('#admin-toggle-btn i').className = "fa-solid fa-lock-open";
+                document.getElementById('add-link-btn').style.display = 'inline-flex';
+                closeModals();
+                renderLinks();
+                alert("Admin Login सफल!");
+            }).catch((error) => {
+                console.error("Firebase Admin login failed:", error);
+                showAuthError(error);
+            }).finally(() => {
+                document.getElementById('loading-overlay').style.display = 'none';
+            });
+        }
+
+        // मोबाइल/PC पर पहले से चालू Firebase session को पहचानें।
+        auth.onAuthStateChanged((user) => {
+            const isAuthorizedAdmin = !!user && user.uid === "7qPQDWWntFSG40XrBIyHCc6vVzt1";
+            isAdminLoggedIn = isAuthorizedAdmin;
+            if (isAuthorizedAdmin) document.body.classList.add('admin-entry');
+            document.getElementById('admin-btn-text').textContent = isAuthorizedAdmin ? "Admin Logout" : "Admin Login";
+            document.querySelector('#admin-toggle-btn i').className = isAuthorizedAdmin ? "fa-solid fa-lock-open" : "fa-solid fa-lock";
+            document.getElementById('add-link-btn').style.display = isAuthorizedAdmin ? 'inline-flex' : 'none';
+            if (user && !isAuthorizedAdmin) auth.signOut();
+            renderLinks();
+        });
+
+        function openAddModal() { document.getElementById('link-modal-title').textContent = "नया लिंक जोड़ें"; document.getElementById('edit-link-id').value = ""; document.getElementById('link-name').value = ""; document.getElementById('link-url').value = ""; document.getElementById('link-modal').style.display = 'flex'; }
+        function openEditModal(id, name, url, category, icon) { document.getElementById('link-modal-title').textContent = "लिंक एडिट करें"; document.getElementById('edit-link-id').value = id; document.getElementById('link-name').value = name; document.getElementById('link-url').value = url; document.getElementById('link-category').value = category; document.getElementById('link-icon').value = icon; document.getElementById('link-modal').style.display = 'flex'; }
+        function closeModals() { document.getElementById('login-modal').style.display = 'none'; document.getElementById('link-modal').style.display = 'none'; }
+        async function saveLinkData() {
+            const id = document.getElementById('edit-link-id').value;
+            const name = document.getElementById('link-name').value.trim();
+            const url = document.getElementById('link-url').value.trim();
+            const category = document.getElementById('link-category').value;
+            const icon = document.getElementById('link-icon').value.trim() || 'fa-globe';
+            if (!name || !url) return alert("नाम और URL भरें।");
+            document.getElementById('loading-overlay').style.display = 'flex';
+            closeModals();
+            try {
+                if (id) {
+                    const existing = allLinks.find(link => link.id === id);
+                    const data = { name, url, category, icon, sortOrder: existing && existing.sortOrder !== undefined ? existing.sortOrder : (defaultLinks.findIndex(item => item.name === (existing && existing.name)) + 1 || 100000) };
+                    await db.collection("cyber_links").doc(id).update(data);
+                    alert("अपडेट हो गया!");
+                } else {
+                    const maxOrder = allLinks.reduce((max, link) => Math.max(max, Number(link.sortOrder) || 0), defaultLinks.length);
+                    await db.collection("cyber_links").add({ name, url, category, icon, sortOrder: maxOrder + 1 });
+                    alert("जुड़ गया! नया लिंक सूची के सबसे नीचे आएगा।");
+                }
+            } catch (e) { alert("त्रुटि हुई।"); } finally { document.getElementById('loading-overlay').style.display = 'none'; }
+        }
+        async function deleteLink(id) {
+            if (confirm("डिलीट करना चाहते हैं?")) {
+                try { await db.collection("cyber_links").doc(id).delete(); alert("डिलीट हो गया।"); } catch (e) { alert("त्रुटि!"); }
+            }
+        }
+        window.onload = function() { initRealtimeSync(); };
+    </script>
+</body>
+</html>
