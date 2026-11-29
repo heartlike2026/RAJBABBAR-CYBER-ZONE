@@ -293,7 +293,7 @@
             if (!email || !pass) return alert("Admin Email और Password भरें।");
             document.getElementById('loading-overlay').style.display = 'flex';
             auth.signInWithEmailAndPassword(email, pass).then((credential) => {
-                if (credential.user.uid !== "7qPQDWWntFSG40XrBIyHCc6vVzt1") {
+                if (credential.user.uid !== "ZDG3TGKL3eZAQ4SuH0ptYwfdzCU2") {
                     return auth.signOut().then(() => { throw new Error("यह अकाउंट अधिकृत Admin नहीं है।"); });
                 }
                 isAdminLoggedIn = true;
@@ -313,7 +313,7 @@
 
         // मोबाइल/PC पर पहले से चालू Firebase session को पहचानें।
         auth.onAuthStateChanged((user) => {
-            const isAuthorizedAdmin = !!user && user.uid === "7qPQDWWntFSG40XrBIyHCc6vVzt1";
+            const isAuthorizedAdmin = !!user && user.uid === "ZDG3TGKL3eZAQ4SuH0ptYwfdzCU2";
             isAdminLoggedIn = isAuthorizedAdmin;
             if (isAuthorizedAdmin) document.body.classList.add('admin-entry');
             document.getElementById('admin-btn-text').textContent = isAuthorizedAdmin ? "Admin Logout" : "Admin Login";
